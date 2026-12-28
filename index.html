@@ -1,0 +1,1727 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sectrum_Cam.IA — Videomonitoramento Inteligente, Bairro Seguro e Proteção 24h</title>
+  <meta name="description" content="Plataforma de videomonitoramento em nuvem com Inteligência Artificial para residências, escolas, comércios, condomínios, eletropostos e bairros seguros. App iOS e Android com busca IA, Botão SOS e rede colaborativa." />
+  <meta name="theme-color" content="#0b1224" />
+  <link rel="icon" type="image/png" href="assets/logo-icon.png" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-soft: #f5f7fb;
+      --bg-dark: #070d1d;
+      --bg-dark-card: #101930;
+      --bg-dark-border: rgba(148, 163, 184, 0.18);
+      --ink: #0f172a;
+      --ink-muted: #475569;
+      --ink-light: #e2e8f0;
+      --ink-light-muted: #94a3b8;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #6366f1;
+      --emerald: #10b981;
+      --danger: #ef4444;
+      --border: #e2e8f0;
+      --radius: 20px;
+      --shadow-sm: 0 4px 18px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 24px 60px rgba(15, 23, 42, 0.16);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Faixa de indicação de vizinho */
+    #referral-banner {
+      display: none;
+      background: linear-gradient(90deg, #065f46, #047857);
+      color: #ecfdf5;
+      text-align: center;
+      padding: 10px 16px;
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+    #referral-banner strong { color: #ffffff; }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.9);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 74px;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 900;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+    .brand img {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.28);
+    }
+    .brand small {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      line-height: 1.1;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+    .nav-links a:hover { color: var(--primary); }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Botões */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #ffffff;
+      box-shadow: 0 8px 22px rgba(37, 99, 235, 0.28);
+    }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 12px 28px rgba(37, 99, 235, 0.38); }
+    .btn-whatsapp {
+      background: linear-gradient(135deg, #16a34a, #059669);
+      color: #ffffff;
+      box-shadow: 0 8px 22px rgba(22, 163, 74, 0.28);
+    }
+    .btn-whatsapp:hover { transform: translateY(-1px); box-shadow: 0 12px 28px rgba(22, 163, 74, 0.38); }
+    .btn-outline {
+      background: #ffffff;
+      color: var(--ink);
+      border-color: var(--border);
+    }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-ghost-dark {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+    .btn-ghost-dark:hover { background: rgba(255, 255, 255, 0.15); }
+    .btn-lg { padding: 14px 24px; font-size: 15.5px; border-radius: 14px; }
+
+    /* Hero */
+    .hero {
+      padding: 60px 0 76px;
+      background:
+        radial-gradient(circle at 88% 15%, rgba(99, 102, 241, 0.13), transparent 40%),
+        radial-gradient(circle at 8% 85%, rgba(37, 99, 235, 0.09), transparent 44%),
+        linear-gradient(180deg, #ffffff 0%, #f6f8fc 100%);
+      overflow: hidden;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(37, 99, 235, 0.09);
+      color: var(--primary-dark);
+      font-size: 12.5px;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+    .eyebrow-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--emerald);
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.22);
+    }
+    .hero h1 {
+      font-size: clamp(32px, 4.3vw, 50px);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      font-weight: 900;
+      margin-bottom: 16px;
+    }
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .hero-pill {
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #eef2ff;
+      color: #3730a3;
+      border: 1px solid #c7d2fe;
+    }
+    .hero-sub {
+      font-size: 16.5px;
+      color: var(--ink-muted);
+      margin-bottom: 26px;
+      max-width: 570px;
+    }
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .hero-trust {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+    .check { color: var(--emerald); font-weight: 900; }
+
+    /* Moldura do iPhone com Interface Ilustrativa fiel do App (100% LGPD, sem fotos reais de terceiros) */
+    .device-showcase {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .iphone-real {
+      width: 312px;
+      background: #0b1120;
+      border-radius: 42px;
+      padding: 11px;
+      border: 3px solid #1e293b;
+      box-shadow: 0 32px 72px rgba(15, 23, 42, 0.32);
+      position: relative;
+      z-index: 2;
+      color: #f8fafc;
+    }
+    .phone-ui {
+      background: #0f172a;
+      border-radius: 32px;
+      padding: 13px;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    .phone-notch {
+      width: 96px;
+      height: 18px;
+      background: #020617;
+      border-radius: 999px;
+      margin: 0 auto 10px;
+    }
+    .ui-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .ui-hdr strong { display: block; font-size: 12.5px; color: #ffffff; }
+    .ui-hdr small { font-size: 10px; color: #34d399; font-weight: 700; }
+    .ui-sos {
+      background: linear-gradient(135deg, #dc2626, #ef4444);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 999px;
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.25);
+    }
+    .ui-cams {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-bottom: 9px;
+    }
+    .ui-cam {
+      border-radius: 11px;
+      height: 78px;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      background: linear-gradient(135deg, #172554, #0b1120);
+      position: relative;
+      overflow: hidden;
+    }
+    .ui-cam.green { background: linear-gradient(135deg, #064e3b, #0b1120); }
+    .ui-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 9px;
+      font-weight: 800;
+      background: rgba(2, 6, 23, 0.78);
+      padding: 2px 6px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+    .ui-live i { width: 6px; height: 6px; border-radius: 999px; background: #22c55e; display: inline-block; }
+    .ui-cam-name { font-size: 9.5px; font-weight: 700; color: #e2e8f0; }
+    .ui-search-bar {
+      background: #1e293b;
+      border: 1px solid rgba(99, 102, 241, 0.45);
+      border-radius: 10px;
+      padding: 7px 9px;
+      font-size: 10.5px;
+      color: #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 9px;
+    }
+    .ui-ia-pill {
+      background: #4f46e5;
+      color: #fff;
+      font-size: 9px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    .ui-feed { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+    .ui-feed-row {
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 10px;
+      padding: 7px 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      text-align: left;
+    }
+    .ui-feed-row strong { display: block; font-size: 10.5px; color: #f8fafc; }
+    .ui-feed-row span { font-size: 9.5px; color: #94a3b8; }
+    .ui-tag {
+      font-size: 9px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .t-blue { background: rgba(56, 189, 248, 0.2); color: #7dd3fc; }
+    .t-green { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
+    .t-red { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+    .ui-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+      text-align: center;
+      font-size: 9px;
+      font-weight: 700;
+      color: #94a3b8;
+    }
+    .ui-tabs .active { color: #60a5fa; }
+    .ui-disclaimer {
+      font-size: 10.5px;
+      color: #94a3b8;
+      text-align: center;
+      margin-top: 8px;
+    }
+    .float-card {
+      position: absolute;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 11px 14px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 3;
+      max-width: 225px;
+    }
+    .float-card strong { display: block; font-size: 12.5px; color: var(--ink); line-height: 1.25; }
+    .float-card small { display: block; font-size: 11px; color: var(--ink-muted); }
+    .fc-1 { left: -8px; top: 36px; }
+    .fc-2 { right: -8px; bottom: 54px; }
+    .fc-ico {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+    .fc-ico.red { background: #fee2e2; }
+    .fc-ico.blue { background: #dbeafe; }
+
+    /* Faixa de Credibilidade */
+    .trust-band {
+      background: linear-gradient(135deg, #090f20 0%, #172554 100%);
+      color: #ffffff;
+      padding: 38px 0;
+    }
+    .trust-eyebrow {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: #93c5fd;
+      margin-bottom: 22px;
+    }
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .trust-item {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 16px;
+      padding: 20px 16px;
+      text-align: center;
+    }
+    .trust-item strong { display: block; font-size: 24px; font-weight: 900; margin-bottom: 4px; }
+    .trust-item span { font-size: 13px; color: #cbd5e1; }
+
+    /* Seções */
+    section.block { padding: 78px 0; }
+    section.block-soft { background: var(--bg-soft); }
+    section.block-dark { background: var(--bg-dark); color: var(--ink-light); }
+
+    .section-head {
+      text-align: center;
+      max-width: 750px;
+      margin: 0 auto 48px;
+    }
+    .kicker {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+    .block-dark .kicker { color: #818cf8; }
+    .section-head h2 {
+      font-size: clamp(26px, 3.2vw, 39px);
+      line-height: 1.14;
+      letter-spacing: -0.025em;
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+    .section-head p { font-size: 16px; color: var(--ink-muted); }
+    .block-dark .section-head p { color: var(--ink-light-muted); }
+
+    /* Vitrine REAL do Sistema (Telas Reais) */
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+    .shot-card {
+      background: var(--bg-dark-card);
+      border: 1px solid var(--bg-dark-border);
+      border-radius: 22px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .shot-6 { grid-column: span 6; }
+    .shot-12 { grid-column: span 12; }
+    .shot-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.2);
+      color: #a5b4fc;
+      width: fit-content;
+    }
+    .shot-card h3 { font-size: 21px; font-weight: 800; color: #ffffff; }
+    .shot-card p { font-size: 14.5px; color: var(--ink-light-muted); }
+    .shot-frame {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: #020617;
+      position: relative;
+    }
+    .shot-frame img {
+      width: 100%;
+      height: auto;
+      cursor: zoom-in;
+      transition: transform 0.25s ease;
+    }
+    .shot-frame:hover img { transform: scale(1.015); }
+    .shot-caption {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      background: rgba(2, 6, 23, 0.82);
+      backdrop-filter: blur(6px);
+      color: #f8fafc;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    /* Galeria de 4 telas reais do App Mobile */
+    .mobile-gallery {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-bottom: 26px;
+    }
+    .phone-card {
+      background: var(--bg-dark-card);
+      border: 1px solid var(--bg-dark-border);
+      border-radius: 22px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+      text-align: center;
+    }
+    .phone-mini {
+      width: 100%;
+      max-width: 220px;
+      background: #020617;
+      border-radius: 26px;
+      padding: 7px;
+      border: 2px solid #1e293b;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+    .phone-mini img {
+      width: 100%;
+      border-radius: 20px;
+      cursor: zoom-in;
+      transition: transform 0.2s ease;
+    }
+    .phone-mini:hover img { transform: scale(1.02); }
+    .phone-card h4 { font-size: 15.5px; font-weight: 800; color: #ffffff; }
+    .phone-card p { font-size: 13px; color: var(--ink-light-muted); }
+
+    /* Como protege / 4 pilares */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    .pillar-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 22px;
+      box-shadow: var(--shadow-sm);
+    }
+    .pillar-ico {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #eff6ff, #e0e7ff);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      margin-bottom: 16px;
+    }
+    .pillar-card h3 { font-size: 18px; font-weight: 800; margin-bottom: 8px; }
+    .pillar-card p { font-size: 14px; color: var(--ink-muted); }
+
+    /* Comparativo: DVR Comum vs Sectrum_Cam.IA */
+    .compare-wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.5px;
+    }
+    .compare-table th, .compare-table td {
+      padding: 16px 20px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    .compare-table thead th {
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 800;
+    }
+    .compare-table thead th.col-pro {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+    }
+    .compare-table tbody tr:last-child td { border-bottom: none; }
+    .compare-table td.col-bad { color: #64748b; }
+    .compare-table td.col-good { font-weight: 700; color: #065f46; background: #f0fdf4; }
+
+    /* Segmentos (6 negócios — incluindo Escolas!) */
+    .segments-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .seg-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .seg-card:hover { transform: translateY(-3px); border-color: var(--primary); }
+    .seg-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .seg-ico {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: #eff6ff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+    }
+    .seg-tag {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #eef2ff;
+      color: #3730a3;
+    }
+    .seg-card h3 { font-size: 19px; font-weight: 800; }
+    .seg-card p { font-size: 14px; color: var(--ink-muted); flex: 1; }
+    .seg-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    /* Planos */
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .plan-card {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+    }
+    .plan-card.featured {
+      border-color: var(--primary);
+      box-shadow: 0 22px 52px rgba(37, 99, 235, 0.16);
+      transform: translateY(-4px);
+    }
+    .plan-badge {
+      position: absolute;
+      top: -13px;
+      right: 20px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .plan-card h3 { font-size: 21px; font-weight: 900; }
+    .plan-sub { font-size: 14px; color: var(--ink-muted); }
+    .plan-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 14px;
+      flex: 1;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .plan-features li { display: flex; align-items: flex-start; gap: 8px; }
+
+    /* Formulário Comercial de Orçamento / Demonstração */
+    .lead-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 34px;
+      align-items: start;
+    }
+    .lead-info {
+      background: linear-gradient(145deg, #0b1224, #1e3a8a);
+      color: #ffffff;
+      border-radius: 24px;
+      padding: 34px 28px;
+      box-shadow: var(--shadow-lg);
+    }
+    .lead-info h2 { font-size: 28px; font-weight: 900; line-height: 1.18; margin-bottom: 12px; }
+    .lead-info p { font-size: 15px; color: #dbeafe; margin-bottom: 22px; }
+    .lead-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+    .lead-bullets li { display: flex; align-items: flex-start; gap: 10px; }
+    .lead-form-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 30px 28px;
+      box-shadow: var(--shadow-sm);
+    }
+    .lead-form-card h3 { font-size: 21px; font-weight: 900; margin-bottom: 6px; }
+    .lead-form-card .form-sub { font-size: 14px; color: var(--ink-muted); margin-bottom: 20px; }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field.full { grid-column: span 2; }
+    .field label { font-size: 12.5px; font-weight: 700; color: var(--ink); }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 12px 13px;
+      border-radius: 11px;
+      border: 1.5px solid #cbd5e1;
+      font-size: 14px;
+      color: var(--ink);
+      background: #ffffff;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+    .form-status {
+      display: none;
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: 11px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    /* FAQ */
+    .faq-list {
+      max-width: 840px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .faq-item {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      overflow: hidden;
+    }
+    .faq-item summary {
+      list-style: none;
+      padding: 18px 20px;
+      font-size: 15.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after { content: "+"; font-size: 20px; font-weight: 800; color: var(--primary); }
+    .faq-item[open] summary::after { content: "−"; }
+    .faq-body { padding: 0 20px 18px; font-size: 14.5px; color: var(--ink-muted); }
+
+    /* Rodapé */
+    footer {
+      background: #070d1d;
+      color: #cbd5e1;
+      padding: 54px 0 30px;
+      font-size: 13.5px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 32px;
+      padding-bottom: 30px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      margin-bottom: 22px;
+    }
+    .footer-col h4 { color: #ffffff; font-size: 14px; font-weight: 800; margin-bottom: 12px; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .footer-col a:hover { color: #ffffff; }
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12.5px;
+      color: #94a3b8;
+    }
+
+    /* Lightbox de ampliação de imagens reais */
+    #img-lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(2, 6, 23, 0.92);
+      padding: 20px;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 12px;
+    }
+    #img-lightbox.open { display: flex; }
+    #img-lightbox img {
+      max-width: 94vw;
+      max-height: 82vh;
+      border-radius: 14px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.6);
+    }
+    #img-lightbox button {
+      background: #ffffff;
+      color: #0f172a;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-weight: 800;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+
+    /* Botão WhatsApp Flutuante */
+    .wa-float {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 55;
+      background: linear-gradient(135deg, #16a34a, #059669);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 13px 18px;
+      border-radius: 999px;
+      box-shadow: 0 12px 30px rgba(22, 163, 74, 0.42);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    @media (max-width: 980px) {
+      .nav-links { display: none; }
+      .hero-grid, .lead-grid { grid-template-columns: 1fr; }
+      .fc-1, .fc-2 { display: none; }
+      .trust-grid, .pillars-grid, .mobile-gallery { grid-template-columns: repeat(2, 1fr); }
+      .segments-grid, .plans-grid { grid-template-columns: 1fr; }
+      .shot-6 { grid-column: span 12; }
+      .plan-card.featured { transform: none; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 580px) {
+      .trust-grid, .pillars-grid, .form-grid, .mobile-gallery { grid-template-columns: 1fr; }
+      .field.full { grid-column: span 1; }
+      .compare-table th, .compare-table td { padding: 12px 12px; font-size: 13px; }
+      .nav-actions .btn-outline { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Banner dinâmico quando acessado por indicação de vizinho -->
+  <div id="referral-banner">
+    🤝 Você foi indicado por <strong id="ref-name">um vizinho</strong> para conhecer o <strong>Sectrum_Cam.IA • Bairro Seguro</strong>!
+  </div>
+
+  <!-- Navegação -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#topo" class="brand">
+        <img src="assets/logo-icon.png" alt="Sectrum_Cam.IA" />
+        <span>
+          Sectrum_Cam.IA
+          <small>Bairro Seguro • Nuvem + IA</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Menu principal">
+        <a href="#telas-reais">Veja o Sistema</a>
+        <a href="#como-protege">Como Protege</a>
+        <a href="#vantagens">Vantagens</a>
+        <a href="#segmentos">Segmentos</a>
+        <a href="#planos">Planos</a>
+        <a href="#orcamento">Solicitar Proposta</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="https://smart.vps.seg.br/cliente" target="_blank" rel="noopener" class="btn btn-outline">Área do Cliente</a>
+        <a href="#orcamento" class="btn btn-primary">Quero Contratar</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="topo">
+    <!-- Hero com imagem REAL do App -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            Monitoramento em Nuvem com Inteligência Artificial 24h
+          </div>
+
+          <h1>
+            Segurança inteligente para sua <span>casa, escola, comércio e todo o seu bairro.</span>
+          </h1>
+
+          <div class="hero-pills">
+            <span class="hero-pill">Câmeras em Nuvem</span>
+            <span class="hero-pill">Busca por IA no Celular</span>
+            <span class="hero-pill">Rede Colaborativa</span>
+            <span class="hero-pill">Botão SOS na Central</span>
+          </div>
+
+          <p class="hero-sub">
+            Conecte suas câmeras à nuvem do <strong>Sectrum_Cam.IA</strong> e tenha acompanhamento ao vivo no iPhone e Android, busca inteligente por roupas, veículos e placas, câmeras compartilhadas da rua e pronta resposta com sirene instantânea na nossa Central.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#orcamento" class="btn btn-primary btn-lg">Solicitar orçamento gratuito</a>
+            <a href="#telas-reais" class="btn btn-outline btn-lg">Ver telas reais do sistema</a>
+          </div>
+
+          <div class="hero-trust">
+            <span><span class="check">✓</span> Aproveita câmeras e DVRs existentes</span>
+            <span><span class="check">✓</span> Gravação protegida fora do imóvel</span>
+            <span><span class="check">✓</span> Conformidade LGPD</span>
+          </div>
+        </div>
+
+        <div class="device-showcase">
+          <div class="float-card fc-1">
+            <span class="fc-ico red">🚨</span>
+            <div>
+              <strong>Botão SOS em Tempo Real</strong>
+              <small>Sirene + foto da câmera na Central</small>
+            </div>
+          </div>
+
+          <div class="iphone-real">
+            <div class="phone-ui">
+              <div class="phone-notch"></div>
+              <div class="ui-hdr">
+                <div>
+                  <strong>Sectrum_Cam.IA</strong>
+                  <small>● 4 câmeras online • Bairro Seguro</small>
+                </div>
+                <span class="ui-sos">🚨 SOS</span>
+              </div>
+              <div class="ui-cams">
+                <div class="ui-cam">
+                  <span class="ui-live"><i></i> Ao vivo</span>
+                  <span class="ui-cam-name">Fachada Principal</span>
+                </div>
+                <div class="ui-cam green">
+                  <span class="ui-live"><i></i> Rua • Bairro</span>
+                  <span class="ui-cam-name">Esquina da Quadra</span>
+                </div>
+              </div>
+              <div class="ui-search-bar">
+                <span>🔍 "moto vermelha 2 ocupantes"</span>
+                <span class="ui-ia-pill">IA</span>
+              </div>
+              <div class="ui-feed">
+                <div class="ui-feed-row">
+                  <div>
+                    <strong>Moto vermelha • 2 ocupantes</strong>
+                    <span>Fachada • Hoje, 14:05 • Clipe MP4</span>
+                  </div>
+                  <span class="ui-tag t-blue">Busca IA</span>
+                </div>
+                <div class="ui-feed-row">
+                  <div>
+                    <strong>Chegada Segura concluída</strong>
+                    <span>Chegada confirmada no app</span>
+                  </div>
+                  <span class="ui-tag t-green">✓ Seguro</span>
+                </div>
+                <div class="ui-feed-row">
+                  <div>
+                    <strong>Mural do Bairro • Verificado</strong>
+                    <span>Alerta confirmado pela Central</span>
+                  </div>
+                  <span class="ui-tag t-red">Bairro</span>
+                </div>
+              </div>
+              <div class="ui-tabs">
+                <div class="active">📹 Câmeras</div>
+                <div>🔍 Busca IA</div>
+                <div>🏘️ Bairro</div>
+                <div>🔔 Alertas</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="float-card fc-2">
+            <span class="fc-ico blue">🛡️</span>
+            <div>
+              <strong>Privacidade &amp; LGPD</strong>
+              <small>Telas ilustrativas • Dados protegidos</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Faixa de autoridade -->
+    <section class="trust-band">
+      <div class="container">
+        <div class="trust-eyebrow">POR QUE MORADORES, ESCOLAS E EMPRESAS ESCOLHEM O SECTRUM_CAM.IA</div>
+        <div class="trust-grid">
+          <div class="trust-item">
+            <strong>24h / 7 dias</strong>
+            <span>Gravação contínua em nuvem blindada contra furto ou sabotagem do DVR</span>
+          </div>
+          <div class="trust-item">
+            <strong>Busca em Segundos</strong>
+            <span>IA classifica roupas, mochilas, carros, motos e placas automaticamente</span>
+          </div>
+          <div class="trust-item">
+            <strong>Bairro Seguro</strong>
+            <span>Vizinhos, escolas e comércios conectados em uma rede colaborativa real</span>
+          </div>
+          <div class="trust-item">
+            <strong>iOS &amp; Android</strong>
+            <span>Aplicativo nativo rápido com Clipe MP4, Link 24h e B.O. Digital</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Vitrine com IMAGENS REAIS do sistema -->
+    <section id="telas-reais" class="block block-dark">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Por dentro da plataforma</span>
+          <h2>Veja como o Sectrum_Cam.IA funciona na prática</h2>
+          <p>Interface moderna no celular (iOS e Android) e Central de Inteligência em GPU — com telas ilustrativas para preservar integralmente a privacidade dos nossos clientes (LGPD).</p>
+        </div>
+
+        <div class="mobile-gallery">
+          <div class="phone-card">
+            <div class="phone-mini" style="padding:12px; text-align:left;">
+              <div class="ui-cams" style="margin-bottom:8px;">
+                <div class="ui-cam" style="height:56px;"><span class="ui-live"><i></i> HD</span><span class="ui-cam-name">Portaria</span></div>
+                <div class="ui-cam" style="height:56px;"><span class="ui-live"><i></i> HD</span><span class="ui-cam-name">Garagem</span></div>
+                <div class="ui-cam green" style="height:56px;"><span class="ui-live"><i></i> Rua</span><span class="ui-cam-name">Calçada</span></div>
+                <div class="ui-cam green" style="height:56px;"><span class="ui-live"><i></i> Rua</span><span class="ui-cam-name">Esquina</span></div>
+              </div>
+              <div class="ui-feed-row"><div><strong>Mosaico Auto-Fit</strong><span>Vertical ou tela cheia</span></div><span class="ui-tag t-green">20fps</span></div>
+            </div>
+            <h4>Mosaico ao Vivo</h4>
+            <p>Câmeras fluidas em tempo real, adaptação automática de quadros e rotação de tela.</p>
+          </div>
+
+          <div class="phone-card">
+            <div class="phone-mini" style="padding:12px; text-align:left;">
+              <div class="ui-search-bar" style="margin-bottom:8px;"><span>"camisa azul + mochila"</span><span class="ui-ia-pill">IA</span></div>
+              <div class="ui-feed">
+                <div class="ui-feed-row"><div><strong>Aparição #1 • 08:14</strong><span>Entrada Principal</span></div><span class="ui-tag t-blue">96%</span></div>
+                <div class="ui-feed-row"><div><strong>Aparição #2 • 13:22</strong><span>Esquina Rua B</span></div><span class="ui-tag t-blue">94%</span></div>
+                <div class="ui-feed-row"><div><strong>Clipe MP4 + Link 24h</strong><span>Pronto para B.O.</span></div><span class="ui-tag t-green">1 toque</span></div>
+              </div>
+            </div>
+            <h4>Busca IA &amp; B.O. Digital</h4>
+            <p>Encontre aparições por cor de roupa, mochila ou veículo e gere link seguro de 24h.</p>
+          </div>
+
+          <div class="phone-card">
+            <div class="phone-mini" style="padding:12px; text-align:left;">
+              <div class="ui-feed">
+                <div class="ui-feed-row"><div><strong>🏘️ 8 câmeras da rua</strong><span>Compartilhadas ao vivo</span></div><span class="ui-tag t-green">Online</span></div>
+                <div class="ui-feed-row"><div><strong>✓ Mural Verificado</strong><span>Selo oficial da Central</span></div><span class="ui-tag t-blue">Bairro</span></div>
+                <div class="ui-feed-row"><div><strong>🤝 Indique um Vizinho</strong><span>Fortaleça sua quadra</span></div><span class="ui-tag t-green">Rede</span></div>
+              </div>
+            </div>
+            <h4>Rede Meu Bairro</h4>
+            <p>Acompanhe ao vivo as câmeras de rua autorizadas pelos vizinhos e o Mural Verificado.</p>
+          </div>
+
+          <div class="phone-card">
+            <div class="phone-mini" style="padding:12px; text-align:left;">
+              <div class="ui-feed">
+                <div class="ui-feed-row"><div><strong>🌙 Chegada Segura</strong><span>Timer ativo: 10 min</span></div><span class="ui-tag t-green">Ativo</span></div>
+                <div class="ui-feed-row"><div><strong>🚨 Botão SOS Bairro</strong><span>Sirene imediata</span></div><span class="ui-tag t-red">Central</span></div>
+                <div class="ui-feed-row"><div><strong>🔒 Modo Armado</strong><span>Alerta fora do horário</span></div><span class="ui-tag t-blue">Loja</span></div>
+              </div>
+            </div>
+            <h4>Chegada Segura &amp; SOS</h4>
+            <p>Temporizador ao chegar em casa ou fechar o comércio com alerta automático na Central.</p>
+          </div>
+        </div>
+
+        <div class="showcase-grid">
+          <div class="shot-card shot-6">
+            <div>
+              <span class="shot-badge">🔍 Inteligência de Pessoas (30 dias)</span>
+              <h3>Encontre passagens por características em segundos</h3>
+              <p>Filtre por cor da camisa, cor da calça, boné, óculos ou bolsa/mochila com deduplicação inteligente — sem precisar ficar horas rebobinando gravações.</p>
+            </div>
+            <div class="ui-feed">
+              <div class="ui-feed-row"><div><strong>Filtro ativo: Camisa Branca + Mochila • Últimos 7 dias</strong><span>Busca em múltiplas câmeras simultâneas</span></div><span class="ui-tag t-blue">GPU IA</span></div>
+              <div class="ui-feed-row"><div><strong>Passagem detectada • Ponto Comercial A</strong><span>Hoje, 09:12 • Retenção protegida 30 dias</span></div><span class="ui-tag t-green">Clipe MP4</span></div>
+              <div class="ui-feed-row"><div><strong>Passagem detectada • Escola / Portaria</strong><span>Hoje, 09:18 • Rota cronológica disponível</span></div><span class="ui-tag t-green">Ver rota</span></div>
+            </div>
+            <div class="ui-disclaimer">Tela ilustrativa • Nenhuma imagem real de terceiros é exibida publicamente (LGPD)</div>
+          </div>
+
+          <div class="shot-card shot-6">
+            <div>
+              <span class="shot-badge">🏍️ Catálogo Forense de Veículos &amp; LPR</span>
+              <h3>Identificação automática de carros, motos e 2 ocupantes</h3>
+              <p>O sistema cataloga automaticamente cada veículo por tipo, cor e placa (LPR), alertando situações críticas como moto com 2 ocupantes ou permanência suspeita.</p>
+            </div>
+            <div class="ui-feed">
+              <div class="ui-feed-row"><div><strong>🏍️ Moto Vermelha • 2 Ocupantes</strong><span>Alerta tático de prevenção • Via Principal</span></div><span class="ui-tag t-red">2 Ocupantes</span></div>
+              <div class="ui-feed-row"><div><strong>🚗 Carro Prata • Placa LPR registrada</strong><span>Entrada de Condomínio • Histórico 30 dias</span></div><span class="ui-tag t-blue">LPR Ativo</span></div>
+              <div class="ui-feed-row"><div><strong>⚡ Alerta Eletroposto • Pessoa sem veículo</strong><span>Prevenção ativa contra furto de cabos</span></div><span class="ui-tag t-red">Auditoria IA</span></div>
+            </div>
+            <div class="ui-disclaimer">Tela ilustrativa • Nenhuma placa ou imagem real de terceiros é exibida publicamente (LGPD)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Como funciona e como protege -->
+    <section id="como-protege" class="block block-soft">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Proteção em 4 camadas</span>
+          <h2>Como o sistema funciona e protege você todos os dias</h2>
+          <p>Combinamos câmeras conectadas na nuvem, Inteligência Artificial ativa, rede de vizinhança e Central de Monitoramento.</p>
+        </div>
+
+        <div class="pillars-grid">
+          <div class="pillar-card">
+            <div class="pillar-ico">☁️</div>
+            <h3>1. Nuvem Blindada</h3>
+            <p>As imagens saem das suas câmeras direto para nossos servidores seguros. Mesmo se roubarem o gravador local ou desligarem a energia, o vídeo já está salvo.</p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-ico">🤖</div>
+            <h3>2. IA Ativa 24h</h3>
+            <p>Nossa IA analisa cada movimento em tempo real: identifica pessoas, veículos, invasão fora do horário (Modo Armado) e permanência suspeita.</p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-ico">🏘️</div>
+            <h3>3. Rede Bairro Seguro</h3>
+            <p>Câmeras voltadas para a rua (quando autorizadas) formam um corredor vigiado entre vizinhos, escolas e comércios, com Mural de alertas verificado pela Central.</p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-ico">🚨</div>
+            <h3>4. SOS &amp; Chegada Segura</h3>
+            <p>Um toque no SOS dispara sirene imediata na Central com foto da câmera. Na volta para casa ou fechamento da loja, a Chegada Segura monitora seu trajeto.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparativo de Vantagens -->
+    <section id="vantagens" class="block">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Por que migrar agora</span>
+          <h2>Câmera comum com DVR vs. Sectrum_Cam.IA</h2>
+          <p>Entenda a diferença prática entre apenas gravar imagens passivamente e ter uma plataforma inteligente protegendo o seu patrimônio.</p>
+        </div>
+
+        <div class="compare-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Recurso / Situação</th>
+                <th>Câmera / DVR Comum</th>
+                <th class="col-pro">Sectrum_Cam.IA (Nuvem + IA)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Se o invasor levar ou quebrar o DVR</strong></td>
+                <td class="col-bad">❌ Perde todas as provas na hora</td>
+                <td class="col-good">✅ Gravações preservadas na nuvem</td>
+              </tr>
+              <tr>
+                <td><strong>Procurar um suspeito nas gravações</strong></td>
+                <td class="col-bad">❌ Horas voltando vídeo manualmente</td>
+                <td class="col-good">✅ Busca por IA em segundos (roupa, cor, moto/carro)</td>
+              </tr>
+              <tr>
+                <td><strong>Câmera parou de gravar sem você notar</strong></td>
+                <td class="col-bad">❌ Só descobre quando precisa da imagem</td>
+                <td class="col-good">✅ Monitoramento de saúde 24h com alerta automático</td>
+              </tr>
+              <tr>
+                <td><strong>Apoio em emergências</strong></td>
+                <td class="col-bad">❌ Nenhum canal de resposta</td>
+                <td class="col-good">✅ Botão SOS + Chegada Segura ligados à Central</td>
+              </tr>
+              <tr>
+                <td><strong>Segurança da rua e vizinhança</strong></td>
+                <td class="col-bad">❌ Isolado, vê apenas o próprio portão</td>
+                <td class="col-good">✅ Rede Meu Bairro + Mural Verificado</td>
+              </tr>
+              <tr>
+                <td><strong>Enviar vídeo para a polícia</strong></td>
+                <td class="col-bad">❌ Precisa de pendrive no DVR</td>
+                <td class="col-good">✅ Clipe MP4 no celular + Link 24h (B.O. Digital)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Segmentos / Tipos de Negócios (incluindo Escolas!) -->
+    <section id="segmentos" class="block block-soft">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Quem pode contratar</span>
+          <h2>Soluções sob medida para cada tipo de local e negócio</h2>
+          <p>Da proteção da sua família à segurança de escolas, comércios, condomínios e municípios inteiros.</p>
+        </div>
+
+        <div class="segments-grid">
+          <div class="seg-card">
+            <div class="seg-top">
+              <span class="seg-ico">🏫</span>
+              <span class="seg-tag">Educação</span>
+            </div>
+            <h3>Escolas, Creches &amp; Faculdades</h3>
+            <p>Proteção completa na portaria, horários de entrada e saída de alunos, entorno escolar e comunicação direta com a Central.</p>
+            <ul class="seg-list">
+              <li><span class="check">✓</span> Botão de Pânico escolar direto para a Central</li>
+              <li><span class="check">✓</span> Monitoramento do entorno e fluxo de saída</li>
+              <li><span class="check">✓</span> Evidências em nuvem com acesso controlado da diretoria</li>
+            </ul>
+          </div>
+
+          <div class="seg-card">
+            <div class="seg-top">
+              <span class="seg-ico">🏠</span>
+              <span class="seg-tag">Residencial</span>
+            </div>
+            <h3>Casas, Famílias &amp; Moradores</h3>
+            <p>Acompanhe sua casa de qualquer lugar, veja a movimentação da sua rua e proteja a chegada da família à noite.</p>
+            <ul class="seg-list">
+              <li><span class="check">✓</span> Câmeras internas 100% privadas</li>
+              <li><span class="check">✓</span> Acesso às câmeras de rua do Meu Bairro</li>
+              <li><span class="check">✓</span> Chegada Segura + Botão SOS no celular</li>
+            </ul>
+          </div>
+
+          <div class="seg-card">
+            <div class="seg-top">
+              <span class="seg-ico">🏪</span>
+              <span class="seg-tag">Comercial</span>
+            </div>
+            <h3>Comércios, Padarias &amp; Lojas</h3>
+            <p>Perfeito para mercados, farmácias, lanchonetes, oficinas, clínicas e pequenas empresas que precisam de controle real.</p>
+            <ul class="seg-list">
+              <li><span class="check">✓</span> Modo Armado com alerta de movimento à noite</li>
+              <li><span class="check">✓</span> Busca IA de clientes, veículos e suspeitos</li>
+              <li><span class="check">✓</span> Acesso separado para sócios e gerentes</li>
+            </ul>
+          </div>
+
+          <div class="seg-card">
+            <div class="seg-top">
+              <span class="seg-ico">🏘️</span>
+              <span class="seg-tag">Colaborativo</span>
+            </div>
+            <h3>Ruas, Bairros &amp; Condomínios</h3>
+            <p>Conecte moradores e síndicos para formar um corredor de segurança compartilhado com custo diluído e alto poder inibidor.</p>
+            <ul class="seg-list">
+              <li><span class="check">✓</span> Monitoramento colaborativo da vizinhança</li>
+              <li><span class="check">✓</span> Mural do Bairro moderado pela Central</li>
+              <li><span class="check">✓</span> Placas visíveis de "Rua Monitorada 24h"</li>
+            </ul>
+          </div>
+
+          <div class="seg-card">
+            <div class="seg-top">
+              <span class="seg-ico">⚡</span>
+              <span class="seg-tag">IA Especializada</span>
+            </div>
+            <h3>Eletropostos, Postos &amp; Patrimônio</h3>
+            <p>Regras avançadas de IA para prevenir furto de cabos de cobre, vandalismo e permanência suspeita em áreas abertas.</p>
+            <ul class="seg-list">
+              <li><span class="check">✓</span> Alerta automático de pessoa parada sem veículo</li>
+              <li><span class="check">✓</span> Auditoria inteligente de eventos críticos</li>
+              <li><span class="check">✓</span> Monitoramento 24/7 sem pontos cegos</li>
+            </ul>
+          </div>
+
+          <div class="seg-card">
+            <div class="seg-top">
+              <span class="seg-ico">🏛️</span>
+              <span class="seg-tag">Governo &amp; Cidades</span>
+            </div>
+            <h3>Prefeituras &amp; Segurança Pública</h3>
+            <p>Muralha digital, leitura automática de placas (LPR) e integração com Guardas Municipais e forças de segurança.</p>
+            <ul class="seg-list">
+              <li><span class="check">✓</span> Cerco inteligente e leitura de placas (LPR)</li>
+              <li><span class="check">✓</span> Central de operações com mapa em tempo real</li>
+              <li><span class="check">✓</span> Integração com câmeras privadas parceiras</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Planos -->
+    <section id="planos" class="block">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Planos comerciais</span>
+          <h2>Modelos flexíveis para o tamanho da sua necessidade</h2>
+          <p>Sem surpresas: aproveite as câmeras que você já tem ou contrate o projeto completo com instalação.</p>
+        </div>
+
+        <div class="plans-grid">
+          <div class="plan-card">
+            <div>
+              <h3>Residencial / Bairro Seguro</h3>
+              <p class="plan-sub">Para moradores e famílias que querem proteção na casa e na rua.</p>
+            </div>
+            <ul class="plan-features">
+              <li><span class="check">✓</span> App iOS e Android ao vivo com baixa latência</li>
+              <li><span class="check">✓</span> Gravação protegida na nuvem</li>
+              <li><span class="check">✓</span> Câmeras de rua compartilhadas do bairro</li>
+              <li><span class="check">✓</span> Chegada Segura + Mural do Bairro</li>
+              <li><span class="check">✓</span> Botão SOS conectado à Central</li>
+            </ul>
+            <a href="#orcamento" class="btn btn-outline js-select-plan" data-plan="Residencial / Bairro Seguro">Solicitar proposta Residencial</a>
+          </div>
+
+          <div class="plan-card featured">
+            <span class="plan-badge">MAIS CONTRATADO</span>
+            <div>
+              <h3>Comércio &amp; Escolas Pro</h3>
+              <p class="plan-sub">Para lojas, padarias, clínicas, escolas, creches e escritórios.</p>
+            </div>
+            <ul class="plan-features">
+              <li><span class="check">✓</span> Tudo do plano Residencial</li>
+              <li><span class="check">✓</span> <strong>Busca Inteligente por IA</strong> (pessoas e veículos)</li>
+              <li><span class="check">✓</span> <strong>Modo Armado</strong> fora do horário comercial</li>
+              <li><span class="check">✓</span> Clipe MP4 + Link 24h para B.O. Digital</li>
+              <li><span class="check">✓</span> Múltiplos usuários (diretoria, sócios, gerentes)</li>
+              <li><span class="check">✓</span> Alerta automático de câmera offline</li>
+            </ul>
+            <a href="#orcamento" class="btn btn-primary js-select-plan" data-plan="Comércio & Escolas Pro">Quero o plano Pro</a>
+          </div>
+
+          <div class="plan-card">
+            <div>
+              <h3>Condomínios, Eletropostos &amp; Projetos</h3>
+              <p class="plan-sub">Projetos personalizados para grupos de vizinhos, redes e prefeituras.</p>
+            </div>
+            <ul class="plan-features">
+              <li><span class="check">✓</span> Múltiplas câmeras em vias, portarias e pátios</li>
+              <li><span class="check">✓</span> Leitura automática de placas (LPR)</li>
+              <li><span class="check">✓</span> Regras customizadas de IA (ex.: anti-furto)</li>
+              <li><span class="check">✓</span> Relatórios gerenciais e painel dedicado</li>
+              <li><span class="check">✓</span> Atendimento técnico consultivo Sectrum</li>
+            </ul>
+            <a href="#orcamento" class="btn btn-outline js-select-plan" data-plan="Projeto Sob Medida (Condomínio / Empresa)">Falar com consultor</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Formulário de Captação Comercial (100% independente da VPS de vídeo) -->
+    <section id="orcamento" class="block block-soft">
+      <div class="container">
+        <div class="lead-grid">
+          <div class="lead-info">
+            <h2>Receba uma proposta personalizada para o seu endereço</h2>
+            <p>Preencha o formulário ao lado em menos de 1 minuto. Nossa equipe comercial analisa a cobertura da sua rua e retorna rapidamente pelo WhatsApp.</p>
+            <ul class="lead-bullets">
+              <li><span>✅</span> <span>Verificamos se já existem câmeras do Bairro Seguro na sua rua</span></li>
+              <li><span>✅</span> <span>Avaliamos gratuitamente se suas câmeras atuais já são compatíveis</span></li>
+              <li><span>✅</span> <span>Demonstração ao vivo do app e da busca por Inteligência Artificial</span></li>
+              <li><span>✅</span> <span>Condições especiais para indicações de vizinhos e grupos de rua</span></li>
+            </ul>
+            <a href="#" class="btn btn-whatsapp btn-lg js-wa-direct">💬 Prefiro chamar direto no WhatsApp</a>
+          </div>
+
+          <div class="lead-form-card">
+            <h3>Solicitar Orçamento / Demonstração</h3>
+            <p class="form-sub">Seus dados são usados apenas para atendimento comercial (LGPD).</p>
+
+            <form id="lead-form" class="form-grid">
+              <div class="field">
+                <label for="f-nome">Seu nome *</label>
+                <input id="f-nome" type="text" required placeholder="Ex.: Maria Silva" />
+              </div>
+
+              <div class="field">
+                <label for="f-whats">WhatsApp / Telefone *</label>
+                <input id="f-whats" type="tel" required placeholder="(98) 99999-9999" />
+              </div>
+
+              <div class="field">
+                <label for="f-local">Tipo de local / negócio *</label>
+                <select id="f-local" required>
+                  <option value="Residência / Casa">Residência / Casa</option>
+                  <option value="Comércio / Loja / Padaria">Comércio / Loja / Padaria</option>
+                  <option value="Escola / Creche / Faculdade">Escola / Creche / Faculdade</option>
+                  <option value="Rua / Condomínio / Associação">Rua / Condomínio / Associação</option>
+                  <option value="Eletroposto / Posto / Patrimônio">Eletroposto / Posto / Patrimônio</option>
+                  <option value="Prefeitura / Segurança Pública">Prefeitura / Segurança Pública</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="f-bairro">Bairro e Cidade *</label>
+                <input id="f-bairro" type="text" required placeholder="Ex.: Cohatrac - São Luís/MA" />
+              </div>
+
+              <div class="field">
+                <label for="f-cams">Quantas câmeras pretende conectar?</label>
+                <select id="f-cams">
+                  <option value="1 a 2 câmeras">1 a 2 câmeras</option>
+                  <option value="3 a 6 câmeras">3 a 6 câmeras</option>
+                  <option value="7 a 16 câmeras">7 a 16 câmeras</option>
+                  <option value="Mais de 16 câmeras / Projeto">Mais de 16 câmeras / Projeto</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="f-tem-cam">Já possui câmeras instaladas?</label>
+                <select id="f-tem-cam">
+                  <option value="Sim, já tenho câmeras/DVR">Sim, já tenho câmeras/DVR</option>
+                  <option value="Não, preciso instalar">Não, preciso instalar</option>
+                  <option value="Quero apenas acesso às câmeras do bairro">Quero apenas acesso às câmeras do bairro</option>
+                </select>
+              </div>
+
+              <div class="field full">
+                <label for="f-obs">Observação ou plano de interesse (opcional)</label>
+                <textarea id="f-obs" rows="3" placeholder="Conte brevemente o que você precisa proteger..."></textarea>
+              </div>
+
+              <div class="field full">
+                <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">
+                  Enviar solicitação pelo WhatsApp →
+                </button>
+                <div id="form-status" class="form-status"></div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="duvidas" class="block">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Dúvidas frequentes</span>
+          <h2>Tudo explicado com clareza antes de contratar</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Funciona com as câmeras e DVR que eu já tenho?</summary>
+            <div class="faq-body">
+              Sim! Conectamos a maioria das câmeras IP, DVRs e NVRs do mercado (Intelbras, Hikvision e multimarcas) direto na nuvem, sem precisar trocar o seu investimento atual. Se você ainda não tem equipamento, também montamos o projeto completo.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Os vizinhos conseguem ver as câmeras de dentro da minha casa, loja ou escola?</summary>
+            <div class="faq-body">
+              <strong>De forma alguma.</strong> Todas as câmeras internas são 100% privadas e protegidas por login individual. Na rede colaborativa do bairro só entram câmeras voltadas para a via pública expressamente autorizadas pelo titular, e apenas no modo ao vivo.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Como funciona para escolas e creches?</summary>
+            <div class="faq-body">
+              A escola conta com monitoramento das entradas, saídas e entorno, botão de pânico silencioso conectado direto à nossa Central e acesso controlado apenas pela direção/equipe autorizada, tudo em conformidade com a LGPD.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>E se cortarem os fios ou roubarem o DVR?</summary>
+            <div class="faq-body">
+              Como o vídeo é gravado continuamente na nuvem, todas as imagens até o instante da desconexão ficam preservadas e podem ser baixadas em MP4 pelo celular, além de o sistema alertar imediatamente quando a câmera fica offline.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>O aplicativo funciona no iPhone e no Android?</summary>
+            <div class="faq-body">
+              Sim! O <strong>Sectrum_Cam.IA</strong> possui aplicativo para iOS (iPhone) e Android, além de acesso web seguro pelo computador.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="brand" style="color:#ffffff; margin-bottom:10px;">
+            <img src="assets/logo-icon.png" alt="Sectrum_Cam.IA" />
+            <span>
+              Sectrum_Cam.IA
+              <small style="color:#93c5fd;">Sectrum Tecnologia</small>
+            </span>
+          </div>
+          <p style="max-width:380px; color:#94a3b8;">
+            Videomonitoramento em nuvem com Inteligência Artificial e Rede Colaborativa Bairro Seguro para residências, escolas, comércios, condomínios e cidades.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Institucional</h4>
+          <ul>
+            <li><a href="#telas-reais">Telas Reais do Sistema</a></li>
+            <li><a href="#como-protege">Como Protege</a></li>
+            <li><a href="#vantagens">Vantagens</a></li>
+            <li><a href="#segmentos">Escolas, Comércios e Residências</a></li>
+            <li><a href="#planos">Planos</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Acesso &amp; Contato</h4>
+          <ul>
+            <li><a href="https://smart.vps.seg.br/cliente" target="_blank" rel="noopener">Área do Cliente (Já sou cliente)</a></li>
+            <li><a href="https://smart.vps.seg.br/privacidade" target="_blank" rel="noopener">Política de Privacidade (LGPD)</a></li>
+            <li><a href="#orcamento">Solicitar Orçamento</a></li>
+            <li><a href="#" class="js-wa-direct">WhatsApp Comercial: (98) 99133-1915</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Sectrum Tecnologia — Sectrum_Cam.IA. Todos os direitos reservados.</span>
+        <span>Site institucional independente • Conformidade LGPD</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox para ampliar prints reais -->
+  <div id="img-lightbox" role="dialog" aria-modal="true">
+    <img id="lightbox-img" src="" alt="Visualização ampliada do sistema Sectrum_Cam.IA" />
+    <button type="button" id="lightbox-close">✕ Fechar visualização</button>
+  </div>
+
+  <!-- WhatsApp flutuante -->
+  <a href="#" class="wa-float js-wa-direct" aria-label="Falar no WhatsApp">
+    💬 Falar no WhatsApp
+  </a>
+
+  <script>
+    (function () {
+      const WHATSAPP_NUMBER = "5598991331915";
+      // Opcional: cole aqui uma URL do Formspree / Webhook externo se quiser salvar leads em planilha além do WhatsApp
+      const FORM_WEBHOOK_URL = "";
+
+      const params = new URLSearchParams(window.location.search);
+      const ref = (params.get("indicado_por") || params.get("ref") || "").trim().slice(0, 80);
+
+      if (ref) {
+        const banner = document.getElementById("referral-banner");
+        const refEl = document.getElementById("ref-name");
+        if (banner && refEl) {
+          refEl.textContent = ref;
+          banner.style.display = "block";
+        }
+      }
+
+      // Links diretos de WhatsApp
+      document.querySelectorAll(".js-wa-direct").forEach(function (el) {
+        el.addEventListener("click", function (ev) {
+          ev.preventDefault();
+          var msg = "Olá! Vi o site do Sectrum_Cam.IA e quero saber como funciona e os planos para o meu endereço.";
+          if (ref) msg += " (Indicação de " + ref + ")";
+          window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg), "_blank", "noopener,noreferrer");
+        });
+      });
+
+      // Botões dos planos pré-preenchem a observação do formulário
+      document.querySelectorAll(".js-select-plan").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var plan = btn.getAttribute("data-plan") || "";
+          var obs = document.getElementById("f-obs");
+          if (obs && plan) {
+            obs.value = "Interesse no plano: " + plan + ".";
+          }
+        });
+      });
+
+      // Envio do formulário comercial (WhatsApp estruturado + webhook opcional)
+      var form = document.getElementById("lead-form");
+      if (form) {
+        form.addEventListener("submit", function (ev) {
+          ev.preventDefault();
+          var nome = document.getElementById("f-nome").value.trim();
+          var whats = document.getElementById("f-whats").value.trim();
+          var local = document.getElementById("f-local").value;
+          var bairro = document.getElementById("f-bairro").value.trim();
+          var cams = document.getElementById("f-cams").value;
+          var temCam = document.getElementById("f-tem-cam").value;
+          var obs = document.getElementById("f-obs").value.trim();
+
+          var lines = [
+            "Olá! Solicitei uma proposta pelo site *Sectrum_Cam.IA*:",
+            "• *Nome:* " + nome,
+            "• *WhatsApp:* " + whats,
+            "• *Tipo de local:* " + local,
+            "• *Bairro/Cidade:* " + bairro,
+            "• *Câmeras:* " + cams + " (" + temCam + ")"
+          ];
+          if (ref) lines.push("• *Indicado por:* " + ref);
+          if (obs) lines.push("• *Observação:* " + obs);
+
+          if (FORM_WEBHOOK_URL) {
+            fetch(FORM_WEBHOOK_URL, {
+              method: "POST",
+              headers: { "Content-Type": "application/json", "Accept": "application/json" },
+              body: JSON.stringify({ nome, whats, local, bairro, cams, temCam, obs, indicado_por: ref || null })
+            }).catch(function () {});
+          }
+
+          var status = document.getElementById("form-status");
+          if (status) {
+            status.textContent = "Perfeito! Abrindo o WhatsApp com os seus dados já preenchidos...";
+            status.style.display = "block";
+          }
+
+          window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener,noreferrer");
+        });
+      }
+
+      // Lightbox das imagens reais
+      var lb = document.getElementById("img-lightbox");
+      var lbImg = document.getElementById("lightbox-img");
+      var lbClose = document.getElementById("lightbox-close");
+      document.querySelectorAll("[data-zoom]").forEach(function (img) {
+        img.addEventListener("click", function () {
+          lbImg.src = img.getAttribute("data-zoom");
+          lb.classList.add("open");
+        });
+      });
+      function closeLb() { lb.classList.remove("open"); }
+      if (lbClose) lbClose.addEventListener("click", closeLb);
+      if (lb) lb.addEventListener("click", function (e) { if (e.target === lb) closeLb(); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeLb(); });
+    })();
+  </script>
+</body>
+</html>
