@@ -913,9 +913,131 @@
       gap: 8px;
     }
 
+    /* Seções Ilustradas de Destaque (Casa IA, Totem de Rua, Comércio Anti-Furto) */
+    .feature-split {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .feature-split.reverse { grid-template-columns: 1.05fr 1fr; }
+    .visual-box {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-lg);
+      background: #070d1d;
+    }
+    .block-dark .visual-box { border-color: rgba(148, 163, 184, 0.25); }
+    .visual-box img {
+      width: 100%;
+      height: auto;
+      display: block;
+      cursor: zoom-in;
+      transition: transform 0.3s ease;
+    }
+    .visual-box:hover img { transform: scale(1.02); }
+    .visual-pills {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .v-pill {
+      background: rgba(7, 13, 29, 0.86);
+      backdrop-filter: blur(8px);
+      color: #ffffff;
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 6px 11px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .v-pill.red { border-color: rgba(239, 68, 68, 0.6); color: #fecaca; }
+    .v-pill.blue { border-color: rgba(96, 165, 250, 0.6); color: #bfdbfe; }
+    .v-pill.green { border-color: rgba(52, 211, 153, 0.6); color: #a7f3d0; }
+
+    .ia-cards-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 20px 0 24px;
+    }
+    .ia-mini-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px 14px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+    }
+    .block-dark .ia-mini-card {
+      background: rgba(16, 25, 48, 0.92);
+      border-color: rgba(148, 163, 184, 0.2);
+      box-shadow: none;
+    }
+    .ia-mini-ico {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #eff6ff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .block-dark .ia-mini-ico { background: rgba(59, 130, 246, 0.18); }
+    .ia-mini-card strong { display: block; font-size: 14px; font-weight: 800; margin-bottom: 2px; }
+    .block-dark .ia-mini-card strong { color: #ffffff; }
+    .ia-mini-card span { display: block; font-size: 12.5px; color: var(--ink-muted); line-height: 1.4; }
+    .block-dark .ia-mini-card span { color: #94a3b8; }
+
+    .totem-banner {
+      background:
+        radial-gradient(circle at 85% 20%, rgba(239, 68, 68, 0.16), transparent 36%),
+        radial-gradient(circle at 15% 80%, rgba(37, 99, 235, 0.22), transparent 42%),
+        linear-gradient(135deg, #070d1d 0%, #0f1c3f 100%);
+      color: #ffffff;
+    }
+    .totem-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(239, 68, 68, 0.18);
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      color: #fecaca;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .commerce-highlight {
+      background: linear-gradient(135deg, #eff6ff, #eef2ff);
+      border: 1.5px solid #c7d2fe;
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 20px;
+      font-size: 13.5px;
+      color: #1e3a8a;
+    }
+    .commerce-highlight strong { color: #0f172a; }
+
     @media (max-width: 980px) {
       .nav-links { display: none; }
-      .hero-grid, .lead-grid { grid-template-columns: 1fr; }
+      .hero-grid, .lead-grid, .feature-split, .feature-split.reverse { grid-template-columns: 1fr; }
       .fc-1, .fc-2 { display: none; }
       .trust-grid, .pillars-grid, .mobile-gallery { grid-template-columns: repeat(2, 1fr); }
       .segments-grid, .plans-grid { grid-template-columns: 1fr; }
@@ -924,7 +1046,7 @@
       .footer-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 580px) {
-      .trust-grid, .pillars-grid, .form-grid, .mobile-gallery { grid-template-columns: 1fr; }
+      .trust-grid, .pillars-grid, .form-grid, .mobile-gallery, .ia-cards-grid { grid-template-columns: 1fr; }
       .field.full { grid-column: span 1; }
       .compare-table th, .compare-table td { padding: 12px 12px; font-size: 13px; }
       .nav-actions .btn-outline { display: none; }
@@ -950,12 +1072,12 @@
       </a>
 
       <nav class="nav-links" aria-label="Menu principal">
+        <a href="#casa-inteligente">Para Casa</a>
+        <a href="#totem-rua">Totem de Rua</a>
+        <a href="#comercio-inteligente">Para Comércio</a>
         <a href="#telas-reais">Veja o Sistema</a>
-        <a href="#como-protege">Como Protege</a>
-        <a href="#vantagens">Vantagens</a>
         <a href="#segmentos">Segmentos</a>
-        <a href="#planos">Planos</a>
-        <a href="#orcamento">Solicitar Proposta</a>
+        <a href="#orcamento">Orçamento</a>
       </nav>
 
       <div class="nav-actions">
@@ -1046,6 +1168,207 @@
           <div class="trust-item">
             <strong>iOS &amp; Android</strong>
             <span>Aplicativo nativo rápido com Clipe MP4, Link 24h e B.O. Digital</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 1: INTELIGÊNCIA ARTIFICIAL NA CÂMERA DO MORADOR -->
+    <section id="casa-inteligente" class="block">
+      <div class="container">
+        <div class="feature-split">
+          <div>
+            <span class="kicker">Para Moradores • Coloque IA na câmera da sua casa</span>
+            <h2 style="font-size:clamp(26px,3.2vw,38px); line-height:1.14; font-weight:900; letter-spacing:-0.025em; margin-bottom:12px;">
+              Sua câmera comum vira um vigia inteligente 24h na porta de casa
+            </h2>
+            <p style="font-size:15.5px; color:var(--ink-muted);">
+              Você não precisa trocar suas câmeras: nós conectamos a câmera da sua residência à nossa Inteligência Artificial para avisar no celular exatamente o que importa — antes que algo aconteça.
+            </p>
+
+            <div class="ia-cards-grid">
+              <div class="ia-mini-card">
+                <span class="ia-mini-ico">👤</span>
+                <div>
+                  <strong>Reconhecimento Facial</strong>
+                  <span>Identifique familiares e receba alerta quando um desconhecido se aproximar.</span>
+                </div>
+              </div>
+              <div class="ia-mini-card">
+                <span class="ia-mini-ico">🚗</span>
+                <div>
+                  <strong>Carro parado na sua porta</strong>
+                  <span>Aviso imediato se um veículo ficar estacionado de forma suspeita na fachada.</span>
+                </div>
+              </div>
+              <div class="ia-mini-card">
+                <span class="ia-mini-ico">⏳</span>
+                <div>
+                  <strong>Desconhecido por muito tempo</strong>
+                  <span>Detecta pessoa parada ou rondando seu portão por tempo anormal.</span>
+                </div>
+              </div>
+              <div class="ia-mini-card">
+                <span class="ia-mini-ico">🚪</span>
+                <div>
+                  <strong>Tentativa de arrombamento</strong>
+                  <span>Alerta crítico instantâneo em caso de invasão no portão, muro ou quintal.</span>
+                </div>
+              </div>
+              <div class="ia-mini-card">
+                <span class="ia-mini-ico">🚘</span>
+                <div>
+                  <strong>Carro suspeito na rua</strong>
+                  <span>Identifica veículos passando repetidamente ou cadastrados em alerta.</span>
+                </div>
+              </div>
+              <div class="ia-mini-card">
+                <span class="ia-mini-ico">🔎</span>
+                <div>
+                  <strong>Busca por categoria IA</strong>
+                  <span>Encontre gravações em segundos por cor de roupa, mochila, carro ou moto.</span>
+                </div>
+              </div>
+            </div>
+
+            <a href="#orcamento" class="btn btn-primary btn-lg js-select-plan" data-plan="IA Residencial na Câmera da Minha Casa">
+              Quero colocar IA na câmera da minha casa →
+            </a>
+          </div>
+
+          <div class="visual-box">
+            <img src="assets/ilustracao-morador-ia.jpg" alt="Casa protegida com câmera inteligente Sectrum_Cam.IA analisando veículo parado e fachada" data-zoom="assets/ilustracao-morador-ia.jpg" />
+            <div class="visual-pills">
+              <span class="v-pill blue">🤖 IA Ativa na Fachada</span>
+              <span class="v-pill red">🚗 Carro parado detectado</span>
+              <span class="v-pill green">✓ Reconhecimento Facial</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 2: TOTEM INTELIGENTE COLABORATIVO PARA A RUA (MORADORES + VIZINHOS) -->
+    <section id="totem-rua" class="block block-dark totem-banner">
+      <div class="container">
+        <div class="feature-split reverse">
+          <div class="visual-box">
+            <img src="assets/ilustracao-totem-rua.jpg" alt="Totem Inteligente de Monitoramento para Rua com giroflex, sirene e câmeras com IA" data-zoom="assets/ilustracao-totem-rua.jpg" />
+            <div class="visual-pills">
+              <span class="v-pill red">🚨 Giroflex Luminoso 24h</span>
+              <span class="v-pill blue">🔊 Sirene + Câmeras IA 360°</span>
+              <span class="v-pill green">🏘️ Contratado em grupo</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="totem-badge">🚨 Destaque Bairro Seguro • Contratação Coletiva</div>
+            <h2 style="font-size:clamp(26px,3.2vw,39px); line-height:1.13; font-weight:900; letter-spacing:-0.025em; margin-bottom:12px; color:#ffffff;">
+              Você e seus vizinhos podem instalar um Totem Inteligente na sua rua!
+            </h2>
+            <p style="font-size:15.5px; color:#cbd5e1;">
+              Reúna os moradores da sua quadra e transforme a sua rua em um corredor blindado. O <strong>Totem Sectrum_Cam.IA</strong> inibe criminosos à distância e protege todas as casas ao redor com custo dividido entre os vizinhos.
+            </p>
+
+            <div class="ia-cards-grid">
+              <div class="ia-mini-card">
+                <span class="ia-mini-ico">🚨</span>
+                <div>
+                  <strong>Giroflex de Alta Visibilidade</strong>
+                  <span>Sinalização luminosa 24h que afasta suspeitos antes mesmo de entrarem na rua.</span>
+                </div>
+              </div>
+              <div class="ia-mini-card">
+                <span class="ia-mini-ico">🔊</span>
+                <div>
+                  <strong>Sirene Sonora Ativa</strong>
+                  <span>Disparo sonoro remoto pela Central em emergências ou acionamento de SOS.</span>
+                </div>
+              </div>
+              <div class="ia-mini-card">
+                <span class="ia-mini-ico">📹</span>
+                <div>
+                  <strong>Câmeras Inteligentes + LPR</strong>
+                  <span>Cobertura dos dois sentidos da via com visão noturna, IA e leitura de placas.</span>
+                </div>
+              </div>
+              <div class="ia-mini-card">
+                <span class="ia-mini-ico">🤝</span>
+                <div>
+                  <strong>Custo Dividido na Quadra</strong>
+                  <span>Quanto mais vizinhos entram no grupo, menor o valor mensal por residência.</span>
+                </div>
+              </div>
+            </div>
+
+            <a href="#orcamento" class="btn btn-whatsapp btn-lg js-select-plan" data-plan="Totem de Monitoramento Inteligente para Minha Rua (Grupo de Vizinhos)">
+              💬 Quero um Totem Inteligente na minha rua
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 3: INTELIGÊNCIA PARA COMÉRCIOS & REDE COLABORATIVA ANTI-FURTO -->
+    <section id="comercio-inteligente" class="block block-soft">
+      <div class="container">
+        <div class="feature-split">
+          <div>
+            <span class="kicker">Para Comerciantes, Lojas, Padarias &amp; Empresas</span>
+            <h2 style="font-size:clamp(26px,3.2vw,38px); line-height:1.14; font-weight:900; letter-spacing:-0.025em; margin-bottom:12px;">
+              Inteligência contra assaltos, arrombamentos e Rede Anti-Furto entre comércios
+            </h2>
+            <p style="font-size:15.5px; color:var(--ink-muted); margin-bottom:16px;">
+              Proteja seu caixa, seu estoque e sua equipe com analíticos de vídeo avançados — e una forças com outros comerciantes da região para frear furtos recorrentes.
+            </p>
+
+            <div class="commerce-highlight">
+              <strong>🤝 Banco Colaborativo de Segurança do Comércio:</strong> cadastre no sistema pessoas que cometeram furto no seu estabelecimento e <strong>colabore automaticamente com os demais comerciantes da região</strong>. Se o indivíduo entrar em outra loja da rede, o alerta preventivo dispara na hora!
+            </div>
+
+            <div class="ia-cards-grid">
+              <div class="ia-mini-card">
+                <span class="ia-mini-ico">🔫</span>
+                <div>
+                  <strong>Arma de fogo &amp; Assalto</strong>
+                  <span>IA treinada para identificar arma de fogo e sinais de possível assalto em andamento.</span>
+                </div>
+              </div>
+              <div class="ia-mini-card">
+                <span class="ia-mini-ico">🔓</span>
+                <div>
+                  <strong>Invasão e Arrombamento</strong>
+                  <span>Detecção inteligente no Modo Armado fora do expediente com alerta imediato.</span>
+                </div>
+              </div>
+              <div class="ia-mini-card">
+                <span class="ia-mini-ico">👁️</span>
+                <div>
+                  <strong>Atitude Suspeita</strong>
+                  <span>Avisa comportamentos anormais no interior da loja, vitrine ou estacionamento.</span>
+                </div>
+              </div>
+              <div class="ia-mini-card">
+                <span class="ia-mini-ico">🛡️</span>
+                <div>
+                  <strong>Rede Anti-Furto Regional</strong>
+                  <span>Banco inteligente compartilhado entre comerciantes parceiros para prevenir prejuízos.</span>
+                </div>
+              </div>
+            </div>
+
+            <a href="#orcamento" class="btn btn-primary btn-lg js-select-plan" data-plan="Comércio Pro + IA Anti-Furto e Rede de Comerciantes">
+              Quero proteger meu comércio com IA →
+            </a>
+          </div>
+
+          <div class="visual-box">
+            <img src="assets/ilustracao-comercio-ia.jpg" alt="Comércios da região conectados pela rede inteligente anti-furto Sectrum_Cam.IA" data-zoom="assets/ilustracao-comercio-ia.jpg" />
+            <div class="visual-pills">
+              <span class="v-pill red">🚨 Alerta Assalto / Arma</span>
+              <span class="v-pill blue">🤝 Rede de Comerciantes</span>
+              <span class="v-pill green">🔒 Modo Armado 24h</span>
+            </div>
           </div>
         </div>
       </div>
@@ -1402,10 +1725,11 @@
               <div class="field">
                 <label for="f-local">Tipo de local / negócio *</label>
                 <select id="f-local" required>
-                  <option value="Residência / Casa">Residência / Casa</option>
-                  <option value="Comércio / Loja / Padaria">Comércio / Loja / Padaria</option>
+                  <option value="Residência / Casa (IA na minha câmera)">Residência / Casa (IA na minha câmera)</option>
+                  <option value="Totem de Rua (Grupo de Vizinhos)">Totem de Rua (Grupo de Vizinhos)</option>
+                  <option value="Comércio / Loja / Padaria (IA + Rede Anti-Furto)">Comércio / Loja / Padaria (IA + Rede Anti-Furto)</option>
                   <option value="Escola / Creche / Faculdade">Escola / Creche / Faculdade</option>
-                  <option value="Rua / Condomínio / Associação">Rua / Condomínio / Associação</option>
+                  <option value="Condomínio / Associação">Condomínio / Associação</option>
                   <option value="Eletroposto / Posto / Patrimônio">Eletroposto / Posto / Patrimônio</option>
                   <option value="Prefeitura / Segurança Pública">Prefeitura / Segurança Pública</option>
                 </select>
